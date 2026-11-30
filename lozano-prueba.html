@@ -1302,106 +1302,10 @@ textarea,
   }
 }
 </style>
-<style id="splash-style">
-#splash{
- position:fixed;
- inset:0;
- background:linear-gradient(135deg,#1e3c72,#2a5298);
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- z-index:10000;
- color:#fff;
- font-family:sans-serif;
-}
-#splash img{
- width:90px;
- height:90px;
- border-radius:20px;
- margin-bottom:16px;
- box-shadow:0 10px 20px rgba(0,0,0,.3);
-}
-#splash h1{
- margin:0;
- font-size:24px;
-}
-#splash p{
- margin-top:8px;
- font-size:14px;
- opacity:.8;
-}
-#loader{
- margin-top:18px;
- width:120px;
- height:4px;
- background:rgba(255,255,255,.2);
- border-radius:10px;
- overflow:hidden;
-}
-#loader div{
- width:0%;
- height:100%;
- background:#fff;
- animation:load 1.6s ease forwards;
-}
-@keyframes load{
- from{width:0%;}
- to{width:100%;}
-}
-</style>
-<style id="splash-anim-extra">
-#splash img{
- animation:logoPop 1.2s ease;
-}
-@keyframes logoPop{
- 0%{transform:scale(0.6);opacity:0;}
- 60%{transform:scale(1.1);}
- 100%{transform:scale(1);opacity:1;}
-}
-</style>
-<style id="splash-extra-anim">
-#splash img{
-  animation:logoPop 1.2s ease, logoFloat 2.8s ease-in-out infinite;
-}
-@keyframes logoFloat{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-  100%{transform:translateY(0)}
-}
-/* subtle shine */
-#splash img::after{
-  content:"";
-}
-</style>
-<style id="splash-shine-vibrate-style">
-#splash .logo-wrap{
-  position:relative;
-  display:inline-block;
-  border-radius:20px;
-  overflow:hidden;
-}
-#splash .logo-wrap::after{
-  content:"";
-  position:absolute;
-  top:-20%;
-  left:-75%;
-  width:45%;
-  height:140%;
-  transform:rotate(18deg);
-  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
-  animation:logoShine 2.4s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes logoShine{
-  0%{left:-75%;}
-  45%{left:140%;}
-  100%{left:140%;}
-}
-#splash img{
-  display:block;
-}
-</style>
+
+
+
+
 <style id="share-location-style">
 .location-actions{
     display:flex;
@@ -1734,12 +1638,12 @@ textarea,
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
-<meta content="#1e3c72" name="theme-color"/>
-<meta content="#1e3c72" name="msapplication-TileColor"/>
-<link href="https://canutoscorp.github.io/pintura/icono.png" rel="icon" sizes="192x192" type="image/png"/>
-<link href="https://canutoscorp.github.io/pintura/icono.png" rel="apple-touch-icon"/>
-<link href="https://canutoscorp.github.io/pintura/icono.png" rel="apple-touch-icon" sizes="180x180"/>
-<link id="appManifest" rel="manifest"/>
+<meta content="#172f3f" name="theme-color"/>
+<meta content="#172f3f" name="msapplication-TileColor"/>
+
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="lozano-icon-32-v1.png"/><link rel="icon" type="image/png" sizes="192x192" href="lozano-icon-192-v1.png"/><link rel="apple-touch-icon" sizes="180x180" href="lozano-icon-180-v1.png"/><link id="appManifest" rel="manifest" href="manifest.webmanifest"/><link rel="stylesheet" href="lozano-carga.css?v=icono1"/>
 <style id="birthday-final-fix-style">
 #cumpleanos .birthday-card,
 #cumpleanos #birthdaySection,
@@ -2386,8 +2290,8 @@ body #material .periodo-whatsapp{margin-top:20px;padding:16px;font-size:16px}
 body #material .periodo-delete-person{font-size:12px;max-width:200px;display:block;margin:18px auto 0}
 body .top-tabs [data-seccion="material"]{font-size:10px!important;line-height:1.25}
 @media(max-width:420px){body #material .periodo-card-head,body #material .periodo-card-body{padding:14px}body #material .periodo-stat b{font-size:14px}body #material .periodo-stat small{font-size:10px}body #material .periodo-stats{gap:6px}body #material .periodo-day{padding:12px 9px;font-size:12px}}
-</style><link rel="stylesheet" href="lozano-modulos.css?v=integracion6-reloj1"><link rel="stylesheet" href="lozano-integracion.css?v=integracion6-reloj1"></head>
-<body class="lozano-connected">
+</style><link rel="stylesheet" href="lozano-modulos.css?v=mejoras1"><link rel="stylesheet" href="lozano-integracion.css?v=consulta-fiestas2"><link rel="stylesheet" href="lozano-acceso.css?v=acceso1"></head>
+<body class="lozano-connected lp-access-gated">
 
 <div class="birthday-today-banner" id="birthdayTodayBanner">
 <div style="font-size:18px; font-weight:700;">Felicidades a este día a:</div>
@@ -2407,11 +2311,11 @@ body .top-tabs [data-seccion="material"]{font-size:10px!important;line-height:1.
 <strong class="start-birthday-names" id="startBirthdayNames"></strong>
 </div>
 </div>
-<div id="splash">
-<div class="logo-wrap"><img src="https://canutoscorp.github.io/pintura/icono.png"/></div>
-<h1>Lozano Painting</h1>
-<p>Cargando sistema...</p>
-<div id="loader"><div></div></div>
+<div id="splash" role="status" aria-label="Abriendo Lozano Painting">
+<div class="lozano-start-mark"><img src="lozano-icon-180-v1.png" width="180" height="180" alt="Casa y rodillo de Lozano Painting" fetchpriority="high" decoding="async"/></div>
+<h1>LOZANO PAINTING</h1><p>Preparando tu espacio de trabajo</p>
+<div class="lozano-paint-scene" aria-hidden="true"><div class="lozano-paint-track"><span></span></div><svg class="lozano-loading-roller" viewBox="0 0 64 64"><rect x="4" y="5" width="42" height="19" rx="5" fill="#72d9dd"/><path d="M46 14h10v20H28v12" fill="none" stroke="#e9f3f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="43" width="12" height="18" rx="4" fill="#72d9dd"/></svg></div>
+<span class="lozano-start-caption">Colores · Equipo · Trabajo</span>
 </div>
 <div id="birthdayStartBanner">
 <div class="birthday-start-card">
@@ -2421,7 +2325,7 @@ body .top-tabs [data-seccion="material"]{font-size:10px!important;line-height:1.
 </div>
 </div>
 <div class="main-wrapper">
-<div id="connectedTop"><span id="connectedPreviewTag">VERSIÓN DE PRUEBA</span><div><button id="connectedLoginButton" type="button">Iniciar sesión</button><button id="connectedLogoutButton" type="button" hidden>Cerrar sesión</button><button id="connectedMenuButton" type="button" aria-label="Abrir menú" aria-controls="connectedDrawer" aria-expanded="false">☰</button></div></div><header>LOZANO PAINTING</header><div id="connectedWelcome" hidden><span id="connectedSalutation"></span><strong id="connectedWelcomeName"></strong></div><div id="connectedBackBar" hidden><button id="connectedBackButton" type="button">← Volver</button></div><div id="connectedStatusAnchor"><p id="connectedNotice" role="status" aria-live="polite"></p></div><div id="connectedPublicMessages"></div><div id="connectedAnniversaries"></div>
+<div id="connectedTop"><span id="connectedPreviewTag" hidden></span><div><button id="connectedLoginButton" type="button">Iniciar sesión</button><button id="connectedLogoutButton" type="button" hidden>Cerrar sesión</button><button id="connectedMenuButton" type="button" aria-label="Abrir menú" aria-controls="connectedDrawer" aria-expanded="false">☰</button></div></div><header>LOZANO PAINTING</header><section id="connectedAccessGate"><h2>Bienvenido a Lozano Painting</h2><p id="accessGateStatus" role="status">Comprobando acceso…</p><div class="actions"><button id="accessGateLogin" class="primary" type="button">Iniciar sesión</button><button id="accessGateRetry" type="button">Reintentar</button></div></section><div id="connectedWelcome" hidden><span id="connectedSalutation"></span><strong id="connectedWelcomeName"></strong></div><div id="connectedBackBar" hidden><button id="connectedBackButton" type="button">← Volver</button></div><div id="connectedStatusAnchor"><p id="connectedNotice" role="status" aria-live="polite"></p></div><div id="connectedHolidayNotice"></div><div id="connectedPublicMessages"></div><div id="connectedAnniversaries"></div>
 <div class="top-tabs">
 <button class="top-tab-btn active" data-seccion="buscar">🔎<br/>BUSCAR</button>
 <button class="top-tab-btn" data-seccion="cumpleanos">🎂<br/>CUMPLEAÑOS</button>
@@ -2470,526 +2374,7 @@ body .top-tabs [data-seccion="material"]{font-size:10px!important;line-height:1.
 </div>
 </div>
 <script>
-const datosColonias = [
-{
-nombre:"Yellow River",
-ubicacion:"https://maps.app.goo.gl/32HcvycL1PSMhex8A",
-codigos:["El intendente Abre con llave"],
-observacion:"Pintura Alabaster",
-mapa:""
-},
-{
-nombre:"Jubilee",
-ubicacion:"https://maps.app.goo.gl/UTj8zKQttcf9TRW47",
-codigos:["2293","0127"],
-observacion:"Alabaster",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Airway Oaks",
-ubicacion:"https://maps.app.goo.gl/dtX87he5Nh2EbH7u5?g_st=com.google.maps.preview.copy",
-codigos:["El intendente es el que abre la puerta, preveniar al llegar"],
-observacion:"ALABASTER paredes",
-mapa:"https://s3.amazonaws.com/holidaybuilders.com/wp-content/uploads/2023/05/16145910/GULF_Cornerstone_Airway-Oaks_SiteMap_5-12-23-1024x796.jpg"
-},
-{
-nombre:"Blackwater",
-ubicacion:"https://maps.app.goo.gl/DDrUPK4yJ1Z6Bx6h7?g_st=iw",
-codigos:["0326","0127"],
-observacion:"Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Bently",
-ubicacion:"https://maps.app.goo.gl/WJVKUzT34WqWDPf58?g_st=iw",
-codigos:["El intendente el unico que abre, anticipar"],
-observacion:"Sin Informacion Adicional",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Enclave",
-ubicacion:"https://maps.app.goo.gl/cmNtGfVCaX7oTKE39",
-codigos:["0226","0127"],
-observacion:"Departamentos",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Gator Landing",
-ubicacion:"https://maps.app.goo.gl/kfmSL5erXXdg6M6v7",
-codigos:["0326","0426","0127"],
-observacion:"Eldier White",
-mapa:"https://www.drhorton.com/-/media/drhorton/productcatalog/649-pensacola-east/22792-gators-landing/gators_landing.jpg?rev=7abbf4fed075498fba2fb1cde76aa6d7&hash=CB9EAB1CCC2C1B27867D667B2C98FEB6"
-},
-{
-nombre:"The Grove at Berryhill",
-ubicacion:"https://maps.app.goo.gl/7ohHTejoLd9Ngg8m9?g_st=ic",
-codigos:["0226","0326","3601","0127"],
-observacion:"Departamentos",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Independence",
-ubicacion:"https://maps.app.goo.gl/aZAb3K9xiYrC7ZWQ7?g_st=iw",
-codigos:["0226","0326","0426","0127"],
-observacion:"Departamentos",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Oxford",
-ubicacion:"https://maps.app.goo.gl/AwccHTwQk3dYUXsz8",
-codigos:["0226","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Greenfield",
-ubicacion:"https://maps.app.goo.gl/LWGvpLmnecUJag4G9?g_st=iw",
-codigos:["0226","0127"],
-observacion:"Drift y las casas tienen marcos cuadrados en las ventanas tambien",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Bridlewood",
-ubicacion:"https://maps.app.goo.gl/pXzpEuwvbV2r4GQ8A?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","2293","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Brookheaven",
-ubicacion:"https://maps.app.goo.gl/eJzakFUraCPnGwj98?g_st=com.google.maps.preview.copy",
-codigos:["0326","0911","0426","2027","1999","2604","0127"],
-observacion:"Eldier White paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Cadence",
-ubicacion:"https://maps.app.goo.gl/Seibf8AVTk3Gr4EJ8?g_st=com.google.maps.preview.copy",
-codigos:["2293","0127"],
-observacion:"Observaciones para Cadence",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Captain Cove",
-ubicacion:"https://maps.app.goo.gl/upbhxQj37EvtuHhB8",
-codigos:["0426","0127"],
-observacion:"Eldier white",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"RoseMary Sounbd",
-ubicacion:"https://maps.app.goo.gl/vCH94waEDzbhkkdX6",
-codigos:["0426","0127"],
-observacion:"Eldier white",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Carrington",
-ubicacion:"https://maps.app.goo.gl/8qDwgMAss6Gt5r4u8?g_st=com.google.maps.preview.copy",
-codigos:["El intendente es el que abre la puerta, preveniar al llegar"],
-observacion:"Textura Gruesa y por lo regular paredes son 400 y cielo Flat pero checar bien, pintura AGRABBLE GRAY",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Cottages of Aventura",
-ubicacion:"https://maps.app.goo.gl/GMKY2zg7Z3QW8hEh7?g_st=com.google.maps.preview.copy",
-codigos:["Se Abre con LLave"],
-observacion:"Pintar en  primeras puertas principales (negro) y columnas | SNOWBOUND paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Country Club States",
-ubicacion:"https://maps.app.goo.gl/NyRfv8LNobnNZgh37",
-codigos:["Necesitamos saber codigos","0226","0127"],
-observacion:"First Start",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Days Landing",
-ubicacion:"https://maps.app.goo.gl/HBHUhNGU2CBtZeNVA?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","2293","0325","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Fallschase",
-ubicacion:"https://maps.app.goo.gl/a1tttAbUYkGnHo768?g_st=iw",
-codigos:["0426","2604","1517","0127"],
-observacion:"Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Deer Ridge Crossing",
-ubicacion:"https://maps.app.goo.gl/BsK6bwjb64i1sdKS6",
-codigos:["La apertura es con LLAVE"],
-observacion:"Eldier White color de pared | Paredes Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Dry Creek",
-ubicacion:"https://maps.app.goo.gl/qEQRnzXHro6XobXw8?g_st=com.google.maps.preview.copy",
-codigos:["Intendente Apertura la puerta"],
-observacion:"",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Eagle Pointe",
-ubicacion:"https://maps.app.goo.gl/3NynNqUsfpiwKv8Y7?g_st=com.google.maps.preview.copy",
-codigos:["Apertura con llave","La apertura es con LLAVE"],
-observacion:"Informen cual es el color de la pintura de pared y si la puerta es un solo color (ejemplo negro) | Paredes Eldier White",
-mapa:"https://dlqxt4mfnxo6k.cloudfront.net/dsldhomes.com/aHR0cHM6Ly9zMy5hbWF6b25hd3MuY29tL2J1aWxkZXJjbG91ZC82NjhjNjVmNjJiZGE3NGZhNWZmMzIyMjMwODc5YTBkZi5qcGVn/webp/1200/1200"
-},
-{
-nombre:"Ellies Cove",
-ubicacion:"https://maps.app.goo.gl/1wYGLwCCCkAz3apu5",
-codigos:["0325","1355","0126","2506","1999","1998","0226","2027","0127"],
-observacion:"Departamentos | Eldier White | Departamentos, Paredes Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Fairchild",
-ubicacion:"https://maps.app.goo.gl/LH7Fxov2AQqHGdeE9?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","2293","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Floridatown",
-ubicacion:"https://maps.app.goo.gl/sg8oo6V2hafZH8JZA",
-codigos:["INFORMEN DE LOS CODIGOS"],
-observacion:"Alabaster",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Forest Shores",
-ubicacion:" https://maps.app.goo.gl/zr8HXRXwX3ZCvd8T6?g_st=iw",
-codigos:["0125","0225","0325","1969","0126","0127"],
-observacion:"ELDIER WHITE Color Paredes | Departamentos",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Freeport",
-ubicacion:"https://maps.app.goo.gl/MaLCYrgowFBRWFxi8",
-codigos:["La apertura es con LLAVE"],
-observacion:"informen a Carlos Color de pared y puertas | Paredes Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Gavin Landing",
-ubicacion:"https://maps.app.goo.gl/RKRXUDCGhFhhQtQB6?g_st=iw",
-codigos:["0125","0225","1355","Dependiendo el numero de lote agreguen el prefijo 01 o bien 010 es decir si es el lote 12 el codigo seria 0112, si es el lote 6 el codigo seria 0106","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://www.drhorton.com/-/media/drhorton/productcatalog/244-pensacola-west/22794-gavins-landing-ths/gavinslandingplat.png?rev=066b98c85a3443bcbf3027f13a4550ab"
-},
-{
-nombre:"Gaylen Oaks",
-ubicacion:"https://maps.app.goo.gl/LAhsMGCK1F39NA559",
-codigos:["0126","0226","2027","2020","2030","Al parecer va ascendiendo los codigos","0127"],
-observacion:"Eldier White color de pared | Paredes Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Gleenhollow",
-ubicacion:"https://maps.app.goo.gl/FTHaGaHRT1ZTTkQh9?g_st=com.google.maps.preview.copy",
-codigos:["El intendente abre la puerta"],
-observacion:"Agrable Gray",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Gleenlakes",
-ubicacion:"https://maps.app.goo.gl/EJQTG49rb1nLe9mX9?g_st=com.google.maps.preview.copy",
-codigos:["Se abre con LLave"],
-observacion:"ELDIER WHITE Pintura de paredes | Nueva Fase SNOWBOUND pintura pared",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"GrassLand",
-ubicacion:"https://maps.app.goo.gl/JJP1u4sJaWtQQy7T7?g_st=ipc",
-codigos:["La apertura es con LLAVE"],
-observacion:"Snowbound y puertas negras",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Greenbrier",
-ubicacion:"https://maps.app.goo.gl/4hkt3to6ikkNokvu5?g_st=com.google.maps.preview.copy",
-codigos:["La apertura es con LLAVE"],
-observacion:"SNOWBOUND color de pared | TRICORN BLACK Puertas Principales",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Heritage Plantation",
-ubicacion:"https://maps.app.goo.gl/gNZEVDUsy38uN46j6",
-codigos:["La apertura es con LLAVE","0126","0226","2027","0127"],
-observacion:"informen a Carlos Color de pared y puertas | Paredes Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Hihglands",
-ubicacion:"https://maps.app.goo.gl/r1iTLBdi966sEa1x5?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","2293","9572","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Huston",
-ubicacion:"https://maps.app.goo.gl/gWUhiHUoatYMDYFi9?g_st=a",
-codigos:["DSLD","La apertura es con llave"],
-observacion:"informen a Carlos Color de pared y puertas | Llevar escalera de extension para pintar Ventanita.",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Iron Rock",
-ubicacion:"https://maps.app.goo.gl/tRuUwmUBdDAuFeDz8?g_st=iw",
-codigos:["Porton #1717","La apertura es con LLAVE","DSLD La Apertura es con llave","0127"],
-observacion:"BEIGE Color Puerta Trasera | Tener color Beige ya que puede tener que pintarse puerta trasera",
-mapa:"https://dlqxt4mfnxo6k.cloudfront.net/dsldhomes.com/aHR0cHM6Ly9zMy5hbWF6b25hd3MuY29tL2J1aWxkZXJjbG91ZC9kYmU3MjE3OTE3NDcwMTMzMTA2ZTM4OWQwYWUyODA0Ny5wbmc=/webp/2000/2000"
-},   
-    {
-nombre:"Jay Rd",
-ubicacion:"https://maps.app.goo.gl/QfzuGxygpDPuNQUA8",
-codigos:["Apertura a 4a digitos con el numero de la casa","0127"],
-observacion:"La pintura es 400 y se aplica stain",
-mapa:"https://dlqxt4mfnxo6k.cloudfront.net/dsldhomes.com/aHR0cHM6Ly9zMy5hbWF6b25hd3MuY29tL2J1aWxkZXJjbG91ZC9kYmU3MjE3OTE3NDcwMTMzMTA2ZTM4OWQwYWUyODA0Ny5wbmc=/webp/2000/2000"
-},
-{
-nombre:"Lakeland",
-ubicacion:"https://maps.app.goo.gl/oubb5T5YPZyUp4WR8",
-codigos:["abre intendente, CASA DE CRISTIAN"],
-observacion:"informen a Carlos Color de pared y puertas",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Lakes Of Woodbine",
-ubicacion:"https://maps.app.goo.gl/HmM53z1budcdthDu7?g_st=com.google.maps.preview.copy",
-codigos:["0126","2506","2604","1668","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://www.drhorton.com/-/media/drhorton/productcatalog/244-pensacola-west/22668-lakes-of-woodbine/colored_plat_for_low.jpg?rev=11721f9c07c541c0b6d889332610eac8"
-},
-{
-nombre:"Lancelot",
-ubicacion:"https://maps.app.goo.gl/JZprTLfJDwPx9KEb8?g_st=com.google.maps.preview.copy",
-codigos:["0307","0125","0225","2323","0431","0325","0425","A=01, B=02, C=03, D=04... mas lote; Ejemplo Lote 3D, el codigo seria=0403","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Ledwick",
-ubicacion:"https://maps.app.goo.gl/EYTMnM4mwUvHHJ428?g_st=com.google.maps.preview.copy",
-codigos:["2293","0127"],
-observacion:"ALABASTER paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Leighton Villages",
-ubicacion:"https://maps.app.goo.gl/oWkyHVSLENRarmGPA",
-codigos:["INFORMEN SI SE NECESITA CODIGO DE PUERTA"],
-observacion:"INFORMEN DEL COLOR DE PAREDES POR FAVOR",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Liberty Farms",
-ubicacion:"https://maps.app.goo.gl/xQVjGEzHCJqUqZ5BA",
-codigos:["0226","0326","0127"],
-observacion:"Paredes Eldier White, puerta principal de acuerdo a color de Shutters",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Live Oaks",
-ubicacion:"https://maps.app.goo.gl/NSsiQWtFZfUxBvfF9?g_st=com.google.maps.preview.copy",
-codigos:["Se Abre con LLave"],
-observacion:"Puertas de Negro | SNOWBOUND paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Lost Key",
-ubicacion:"https://maps.app.goo.gl/24Lot8Wwpzh2aBz27?g_st=com.google.maps.preview.copy",
-codigos:["Codigo 8004 candado ubicado junto a casa modelo","7474","0127"],
-observacion:"SNOWBOUND Pintura de Pared",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Madelyn Woods",
-ubicacion:"https://maps.app.goo.gl/iiUzwJGCfVM2RxEu5?g_st=com.google.maps.preview.copy",
-codigos:["El numero de casa es el codigo"],
-observacion:"Por lo regular Shutters, gable y columnas son de Stain",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Martin Preserve",
-ubicacion:"https://maps.google.com?q=30.3765833,-87.3488333&entry=gps&lucs=,94224825,94227247,94227248,94231188,47071704,94259573,47069508,94218641,94203019,47084304,94208458,94208447&g_st=com.google.maps.preview.copy",
-codigos:["0295","0325","0125","0911","1355","0126","0127"],
-observacion:"ELDIER WHITE Pintura de paredes",
-mapa:"https://www.drhorton.com/-/media/drhorton/productcatalog/244-pensacola-west/22696-martin-preserve/martinpreserveplat.jpg?rev=2e0cc2d0f9fa4977956e40fa8087ba03"
-},
-{
-nombre:"Mary Anette",
-ubicacion:"https://maps.app.goo.gl/au5cbN5kpXHjWiRJ8?g_st=com.google.maps.preview.copy",
-codigos:["2293","0127"],
-observacion:"ALABASTER paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Midtown",
-ubicacion:"https://maps.app.goo.gl/RFDW2Qu4jZNWGu9V8?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","2293","0325","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Hammond Place",
-ubicacion:"https://maps.app.goo.gl/EJALquSBSyimJXRy8",
-codigos:["0426","2604","0127"],
-observacion:"ELDIER WHITE paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Parkwood",
-ubicacion:"https://maps.app.goo.gl/GrWNg3XtjxFYH74z8?g_st=com.google.maps.preview.copy",
-codigos:["El intendente es el que abre la puerta, preveniar al llegar"],
-observacion:"Textura Gruesa, banos son por lo regular 400 y paredes normales flat, pintura AGRABBLE GRAY",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Patriot",
-ubicacion:"https://maps.app.goo.gl/3B1vdMqSgVoQhhn96?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","0426","0127"],
-observacion:"Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Pecan Grove",
-ubicacion:"https://maps.app.goo.gl/969hXbGc3JL74z4v6?g_st=iw",
-codigos:["La apertura es con LLAVE","Lennar La apertura es con llave"],
-observacion:"SNOWBOUND color de pared",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Plantation Woods",
-ubicacion:"https://maps.app.goo.gl/5cxCk1bU5t3H6R8g8?g_st=iw",
-codigos:["0326","0426","5693","0127"],
-observacion:"Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Pless Landing",
-ubicacion:"https://maps.app.goo.gl/3kJkQJMu3yz3figz7?g_st=com.google.maps.preview.copy",
-codigos:["0125","0424","0225","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Quilanding",
-ubicacion:"https://maps.app.goo.gl/fGqrBRZhRaeao4rf9?g_st=com.google.maps.preview.copy",
-codigos:["Se abre con LLave"],
-observacion:"ELDIER WHITE Pintura de paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Rivers Cove",
-ubicacion:"https://maps.app.goo.gl/3y2ei6xbhZ2p247S6?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","0424","2293","0325","0126","2506","0326","0426","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Roman Oaks",
-ubicacion:"https://maps.app.goo.gl/jyVUoMh3VKFZTD9X7",
-codigos:["La apertura es con LLAVE"],
-observacion:"informen a Carlos Color de pared y puertas | Puertas negras.",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Russell Crossing",
-ubicacion:"https://maps.app.goo.gl/TCLAnUJ4a4fgLzSSA",
-codigos:["0125","0225","0325","1969","0126","Si la letra de lote es A entonces le corresponde el valor 01, si es B el valor 02, si es C el Valor 03 y asi sucesivamente entonces la clave para abrir la puerta se armara colocando el valor de la letra del lote mas el numero del lote. Ejemplo: lote 12a el codigo sera 0112 si fuera lote 6C seria 0306","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Sanctuary",
-ubicacion:"https://maps.app.goo.gl/bm6uYQYM2UE4hzLt5?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","7531","0126","2506","0911","0226","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Sentinel Ridge",
-ubicacion:"https://maps.app.goo.gl/Rq3vStzLmnwhb2fZ7?g_st=com.google.maps.preview.copy",
-codigos:["Se Abre con LLave"],
-observacion:"Siempre checar si tiene Gable avisar para pedir la pintura",
-mapa:"https://dlqxt4mfnxo6k.cloudfront.net/dsldhomes.com/aHR0cHM6Ly9zMy5hbWF6b25hd3MuY29tL2J1aWxkZXJjbG91ZC85ODg1YmY0NWZiOGE1NWVlMGQ5ZWFjMTQyNGM0YWU1NS5qcGVn/webp/2000/2000"
-},
-{
-nombre:"Silverlake",
-ubicacion:"https://maps.app.goo.gl/5VeGDXwGo42KZVD28?g_st=com.google.maps.preview.copy",
-codigos:["0304","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Soundview",
-ubicacion:"https://maps.app.goo.gl/LsUEqUSVP7zJWGSU9?g_st=ipc",
-codigos:["0126","0226","1234","#4567","Puerta Azul","0127"],
-observacion:"Departamentos, color de paredes Eldhier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Souther Palms",
-ubicacion:"https://maps.app.goo.gl/P8hyo3Lv9gFwEhGa6?g_st=com.google.maps.preview.copy",
-codigos:["Se abre con llave"],
-observacion:"ELDIER WHITE Pintura de Pared",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Southwood",
-ubicacion:"https://maps.app.goo.gl/kWfhQhuf3zPQWUKc9",
-codigos:["La apertura es con LLAVE"],
-observacion:"informen a Carlos Color de pared y puertas",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Stone Heaven",
-ubicacion:"https://maps.app.goo.gl/zDAT1PwapZabneeGA?g_st=com.google.maps.preview.copy",
-codigos:["Se abre con llave"],
-observacion:"ELDIER WHITE Pintura de Pared",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Sweetbarb",
-ubicacion:"https://maps.app.goo.gl/7isakJKFXfRfemVL8?g_st=com.google.maps.preview.copy",
-codigos:["El intendente el unico que abre, anticipar"],
-observacion:"AGRABBLE GRAY Pintura de paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Ventura Manor",
-ubicacion:"https://maps.app.goo.gl/VQ5YJdAhS3oYCRfv7?g_st=com.google.maps.preview.copy",
-codigos:["0125","0225","0424","2293","0127"],
-observacion:"ELDIER WHITE Color Paredes",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Vickers States",
-ubicacion:"https://maps.app.goo.gl/PSueiJaBBFnnQEb17",
-codigos:["La apertura es con LLAVE"],
-observacion:"informen a Carlos Color de pared y puertas",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Waterside",
-ubicacion:"https://maps.app.goo.gl/bJuAKpsysurU51a58",
-codigos:["0326","0426","0127"],
-observacion:"Eldier White",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-},
-{
-nombre:"Young Oaks",
-ubicacion:"https://maps.app.goo.gl/cVPbCu48iCHRbjRG9?g_st=com.google.maps.preview.copy",
-codigos:["Se abre con llave"],
-observacion:"Puertas negras",
-mapa:"https://img.freepik.com/vector-premium/ilustracion-vectorial-simbolo-casa-ubicacion-diseno-conceptual-servicio-entrega-domicilio_929545-241.jpg?semt=ais_rp_progressive&w=740&q=80"
-}
-];
+const datosColonias = [];
 
 datosColonias.sort((a,b)=>a.nombre.localeCompare(b.nombre));
 
@@ -3072,8 +2457,8 @@ function renderRecientes(){
 
 let coloniaSeleccionada = null;
 let codigosVisibles = false;
-const tiendasPorColonia = {"Yellow River": 1, "Jubilee": 1, "Airway Oaks": 1, "Bently": 2, "Blackwater": 1, "Bridlewood": 2, "Brookheaven": 2, "Cadence": 1, "Captain Cove": 7, "Carrington": 2, "Cottages of Aventura": 10, "Country Club States": null, "Days Landing": 3, "Deer Ridge Crossing": 8, "Dry Creek": 2, "Eagle Pointe": 2, "Ellies Cove": 5, "Enclave": 7, "Fairchild": 2, "Fallschase": 2, "Floridatown": 1, "Forest Shores": 7, "Freeport": null, "Gator Landing": 3, "Gavin Landing": 5, "Gaylen Oaks": 2, "Gleenhollow": 2, "Gleenlakes": 4, "GrassLand": 4, "Greenbrier": 4, "Greenfield": 1, "Hammond Place": 1, "Heritage Plantation": 3, "Hihglands": 3, "Huston": 3, "Independence": 3, "Iron Rock": 2, "Jay Rd": null, "Lakeland": 4, "Lakes Of Woodbine": 1, "Lancelot": 1, "Ledwick": 4, "Leighton Villages": 9, "Liberty Farms": 1, "Live Oaks": 4, "Lost Key": 6, "Madelyn Woods": 5, "Martin Preserve": 5, "Mary Anette": 2, "Midtown": 2, "Oxford": 3, "Parkwood": 1, "Patriot": 3, "Pecan Grove": 4, "Plantation Woods": 1, "Pless Landing": 4, "Quilanding": 4, "Rivers Cove": 1, "Roman Oaks": 8, "Russell Crossing": 5, "Sanctuary": 2, "Sentinel Ridge": 1, "Silverlake": 3, "Soundview": 8, "Souther Palms": 1, "Southwood": 4, "Stone Heaven": 4, "Sweetbarb": 2, "The Grove at Berryhill": 1, "Ventura Manor": 1, "Vickers States": 2, "Waterside": 8, "Young Oaks": 3, "RoseMary Sounbd": 8};
-const tiendasColonia = {"1": {"nombre": "Sherwin Tamarindo o Pace", "url": "https://maps.app.goo.gl/17LSgeqZ1APifhdb7?g_st=iw"}, "2": {"nombre": "Sherwin Milla 9", "url": "https://maps.app.goo.gl/Nw7rbU4Z2Emuzqz1A?g_st=iw"}, "3": {"nombre": "Sherwin CrestView", "url": "https://maps.app.goo.gl/Sf3zG3jGxJc2ZkLTA?g_st=iw"}, "4": {"nombre": "Sherwin Foley 98", "url": "https://maps.app.goo.gl/kityMzpEeDjduqaGA?g_st=iw"}, "5": {"nombre": "Sherwin 98 LostKey GavinsLanding", "url": "https://maps.app.goo.gl/L8soGhgc1eeFRYLa6?g_st=iw"}, "6": {"nombre": "Lost Key", "url": "https://maps.app.goo.gl/eDANGh1xbrTp2EXd8?g_st=a"}, "7": {"nombre": "Navarre (Captain Cove, Forest Shore, Enclave)", "url": "https://maps.app.goo.gl/s5YennQstL4Eq64C9?g_st=iw"}, "8": {"nombre": "Gulf Breeze (Roman, Soundview, Deer Ridge)", "url": "https://maps.app.goo.gl/WGtrRJyeTKo9B7zd6?g_st=ipc"}, "9": {"nombre": "Mobile", "url": "https://maps.app.goo.gl/RESD4QvGDDt1Z2fA7?g_st=a"}, "10": {"nombre": "Daphne", "url": "https://maps.app.goo.gl/oVrzR3z52UXeokh46"}};
+const tiendasPorColonia = {};
+const tiendasColonia = {};
 function escaparColonia(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function cerrarCodigosColonia(){
  codigosVisibles=false;
@@ -3206,20 +2591,7 @@ renderRecientes();
 <p class="sherwin-text"></p>
 <img alt="Ubicación de tiendas" class="sherwin-hero" src="https://dowitcherdesigns.com/wp-content/uploads/2023/03/sw-logo-stacked.png"/>
 <div class="sherwin-panel">
-<select aria-label="Selecciona tienda de pintura" class="sherwin-select" id="sherwinSelect">
-<option value="">Selecciona TIENDA DE PINTURA</option>
-<option value="https://maps.app.goo.gl/Hx764K4gzaL7329S8?g_st=iw">Sherwin Daphne</option>
-<option value="https://maps.app.goo.gl/17LSgeqZ1APifhdb7?g_st=iw">Sherwin Tamarindo o Pace</option>
-<option value="https://maps.app.goo.gl/Nw7rbU4Z2Emuzqz1A?g_st=iw">Sherwin Milla 9</option>
-<option value="https://maps.app.goo.gl/Sf3zG3jGxJc2ZkLTA?g_st=iw">Sherwin CrestView</option>
-<option value="https://maps.app.goo.gl/kityMzpEeDjduqaGA?g_st=iw">Sherwin Foley 98</option>
-<option value="https://maps.app.goo.gl/L8soGhgc1eeFRYLa6?g_st=iw">Sherwin GavinsLanding</option>
-<option value="https://maps.app.goo.gl/eDANGh1xbrTp2EXd8?g_st=a">Lost Key</option>
-<option value="https://maps.app.goo.gl/s5YennQstL4Eq64C9?g_st=iw"> Navarre (Captain Cove, Forest Shore, Enclave)</option>
-<option value="https://maps.app.goo.gl/WGtrRJyeTKo9B7zd6?g_st=ipc">Gulf Breeze (Roman, Soundview, Deer Ridge)</option>
-<option value="https://maps.app.goo.gl/oVrzR3z52UXeokh46">Daphne</option>
-<option value="https://maps.app.goo.gl/RESD4QvGDDt1Z2fA7?g_st=a">Mobile</option>
-</select>
+<select aria-label="Selecciona tienda de pintura" class="sherwin-select" id="sherwinSelect"><option value="">Selecciona TIENDA DE PINTURA</option></select>
 <div class="sherwin-link-wrap" id="sherwinLinkWrap"></div>
 <div class="nearby-actions">
 <a class="nearby-btn" href="https://www.google.com/maps/search/Sherwin-Williams+near+me" rel="noopener noreferrer" target="_blank">
@@ -3441,7 +2813,7 @@ renderRecientes();
     const h=Math.floor(minutos/60), m=minutos%60;
     return `${h} ${h===1?'hora':'horas'}, ${m} ${m===1?'minuto':'minutos'}`;
   }
-  function fechaCorta(fecha){ return fecha.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}); }
+  function fechaCorta(fecha){ return fecha.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short',year:'numeric'}); }
   function escaparHTML(valor){ return String(valor).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
   function actualizarTrabajadoresGuardados(){
     const registros=leerJSON(STORAGE_HORAS), lista=document.getElementById('trabajadoresGuardados');
@@ -3654,7 +3026,7 @@ renderRecientes();
   const fechaDe=s=>new Date(`${s}T12:00:00`);
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   const dur=m=>{m=Math.max(0,Math.round(Number(m)||0));const h=Math.floor(m/60),r=m%60;return `${h} ${h===1?'hora':'horas'} ${r} ${r===1?'minuto':'minutos'}`};
-  const fechaBonita=f=>f.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+  const fechaBonita=f=>f.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
   function inicioPeriodo(fecha,diaInicio){const f=new Date(fecha);f.setHours(12,0,0,0);f.setDate(f.getDate()-((f.getDay()-diaInicio+7)%7));return f}
   function minutosTurno(entrada,salida,lonche,siguiente){
     if(!entrada||!salida)return null;const [eh,em]=entrada.split(':').map(Number),[sh,sm]=salida.split(':').map(Number);
@@ -3749,59 +3121,7 @@ renderRecientes();
   });
 })();
 </script>
-<script id="splash-inteligente-fix">
-window.addEventListener("load", () => {
-  const today = new Date().toDateString();
-  const lastShown = localStorage.getItem("splashDate");
-  const firstVisit = localStorage.getItem("firstVisitDone");
-  const splash = document.getElementById("splash");
-  if (!splash) return;
-
-  function vibrateSoft(){
-    try{
-      if (navigator.vibrate) {
-        navigator.vibrate([35, 30, 45]);
-      }
-    }catch(e){}
-  }
-
-  function mostrarCumpleDespuesSplash(){
-    try{
-      if (typeof lanzarMensajeCumpleInicio === 'function') {
-        lanzarMensajeCumpleInicio();
-      }
-    }catch(e){}
-  }
-
-  function hideSplash(delayMs) {
-    localStorage.setItem("splashDate", today);
-    vibrateSoft();
-    setTimeout(() => {
-      splash.style.transition = "opacity .4s ease";
-      splash.style.opacity = "0";
-      setTimeout(() => {
-        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        mostrarCumpleDespuesSplash();
-      }, 400);
-    }, delayMs);
-  }
-
-  if (!firstVisit) {
-    localStorage.setItem("firstVisitDone", "true");
-    hideSplash(2200);
-    return;
-  }
-
-  if (lastShown === today) {
-    splash.remove();
-    mostrarAvisoCumpleMananaDespuesDeCarga();
-    mostrarCumpleDespuesSplash();
-    return;
-  }
-
-  hideSplash(1400);
-});
-</script>
+<script src="lozano-carga.js?v=icono1"></script>
 <div class="share-overlay" id="shareOverlay">
 <div class="share-modal">
 <h3 id="shareModalTitle">Ubicación copiada</h3>
@@ -3942,143 +3262,9 @@ ${observacion}`;
   }
 })();
 </script>
-<script id="pwa-manifest-script">
-(function(){
-  const manifest = {"name": "Lozano Painting", "short_name": "Lozano", "description": "Sistema de colonias, ubicaciones, material y registros de Lozano Painting.", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#1e3c72", "theme_color": "#1e3c72", "orientation": "portrait", "icons": [{"src": "https://canutoscorp.github.io/pintura/icono.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "https://canutoscorp.github.io/pintura/icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]};
-  const blob = new Blob([JSON.stringify(manifest)], {type: "application/json"});
-  const manifestURL = URL.createObjectURL(blob);
-  const manifestLink = document.getElementById("appManifest");
-  if(manifestLink) manifestLink.setAttribute("href", manifestURL);
-})();
-</script>
+
 <script id="datos-cumpleanos-restaurados">
-const personasCumple = [
-  {
-    "nombre": "Rebeca Mota",
-    "dia": 13,
-    "mes": 4
-  },
-  {
-    "nombre": "Milton",
-    "dia": 6,
-    "mes": 4
-  },
-  {
-    "nombre": "Miguel Carrera",
-    "dia": 23,
-    "mes": 2
-  },
-  {
-    "nombre": "ISMAEL LOPEZ",
-    "dia": 10,
-    "mes": 9
-  },
-  {
-    "nombre": "Carlos Corona",
-    "dia": 15,
-    "mes": 3
-  },
-  {
-    "nombre": "Eulises Flores",
-    "dia": 11,
-    "mes": 5
-  },
-  {
-    "nombre": "Josue Lopez",
-    "dia": 12,
-    "mes": 3
-  },
-  {
-    "nombre": "Elisa Janeth",
-    "dia": 26,
-    "mes": 9
-  },
-  {
-    "nombre": "Isaac Lopez",
-    "dia": 8,
-    "mes": 3
-  },
-  {
-    "nombre": "Aury Medina",
-    "dia": 14,
-    "mes": 9
-  },
-  {
-    "nombre": "Marcy Lozano",
-    "dia": 2,
-    "mes": 6
-  },
-  {
-    "nombre": "Emmanuel Lopez",
-    "dia": 25,
-    "mes": 11
-  },
-  {
-    "nombre": "Jose Ulises Lopez",
-    "dia": 1,
-    "mes": 1
-  },
-  {
-    "nombre": "Reyna Lopez",
-    "dia": 3,
-    "mes": 8
-  },
-  {
-    "nombre": "Ruth Rodriguez",
-    "dia": 3,
-    "mes": 11
-  },
-  {
-    "nombre": "Ashley Ramirez",
-    "dia": 20,
-    "mes": 9
-  },
-  {
-    "nombre": "Milton",
-    "dia": 17,
-    "mes": 12
-  },
-  {
-    "nombre": "Las Mujeres mas Hermosas del Mundo, Felicidades Mamitas",
-    "dia": 10,
-    "mes": 5
-  },
-  {
-    "nombre": "A los hombres Trabajadores, buenos, santos, Feliz Dia del Padre",
-    "dia": 21,
-    "mes": 6
-  },
-  {
-    "nombre": "Paola Flores",
-    "dia": 19,
-    "mes": 9
-  },
-  {
-    "nombre": "Luis Medina CUATE",
-    "dia": 20,
-    "mes": 4
-  },
-  {
-    "nombre": "Jose Mena",
-    "dia": 5,
-    "mes": 8
-  },
-  {
-    "nombre": "Miguel Aldair",
-    "dia": 12,
-    "mes": 6
-  },
-  {
-    "nombre": "Jose Guillen",
-    "dia": 18,
-    "mes": 3
-  },
-  {
-    "nombre": "Karla Aimee",
-    "dia": 1,
-    "mes": 5
-  }
-];
+const personasCumple = []; // Cumpleaños conservados en el catálogo protegido de Supabase.
 window.personasCumple = personasCumple;
 </script>
 <script id="birthday-render-final-fix">
@@ -4184,6 +3370,7 @@ window.personasCumple = personasCumple;
  const later=(fn,ms)=>{timers.push(setTimeout(fn,ms));};
  function clearCelebration(){
   timers.splice(0).forEach(clearTimeout);
+  ['startBirthdayNames','birthdayTodayNames','birthdayTomorrowNames','birthdayStartNames'].forEach(id=>{const el=byId(id);if(el)el.textContent='';});
   ['startBirthdayOverlay','birthdayTodayBanner','birthdayTomorrowBanner','birthdayStartBanner'].forEach(id=>{const el=byId(id);if(el)el.style.display='none';});
   document.querySelectorAll('[data-birthday-effect]').forEach(el=>el.remove());
  }
@@ -4226,9 +3413,9 @@ window.personasCumple = personasCumple;
    names.textContent=tomorrow.map(p=>p.nombre).join(', ');banner.style.display='block';banner.setAttribute('role','status');
    later(()=>{banner.style.display='none';},6500);
   };
-  if(today.length){
+  if(today.length||(window.LozanoBirthdayEffects?.today&&window.LozanoBirthdayEffects.date===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`)){
    const overlay=byId('startBirthdayOverlay'),names=byId('startBirthdayNames');
-   if(overlay&&names){names.textContent=today.map(p=>p.nombre).join(', ');overlay.style.display='flex';overlay.setAttribute('role','status');later(()=>{overlay.style.display='none';},5500);}
+   if(today.length&&overlay&&names){names.textContent=today.map(p=>p.nombre).join(', ');overlay.style.display='flex';overlay.setAttribute('role','status');later(()=>{overlay.style.display='none';},5500);}
    effects();later(showTomorrow,6000);
   }else showTomorrow();
  }
@@ -4242,4 +3429,4 @@ window.personasCumple = personasCumple;
  setInterval(run,60000);
 })();
 </script>
-<div id="connectedBackdrop" hidden></div><aside id="connectedDrawer" aria-label="Menú de Lozano Painting" aria-hidden="true" inert><div class="connected-drawer-head"><strong>LOZANO PAINTING</strong><button id="connectedCloseMenu" aria-label="Cerrar menú">×</button></div><button data-connected-route="buscar">🔎 Buscar colonia</button><button data-connected-route="panel" data-access="manager" hidden>▦ Panel del propietario</button><button data-connected-route="trabajo" data-access="lead" hidden>🖌 Tipo de trabajo</button><button data-connected-route="consultar" data-access="signed" hidden>⌕ Consultar lote</button><button data-connected-route="express" data-access="editor" hidden>◈ Ingresar colores Express</button><button data-connected-route="pendientes" data-access="signed" hidden>⚠ Pendientes por colonia</button><button data-connected-route="bitacora" data-access="lead" hidden>📝 Bitácora</button><button data-connected-route="horas">⏱ Control de horas y pago</button><button data-connected-route="nomina" data-access="manager" hidden>＄ Nómina</button><button data-connected-route="casas" data-access="manager" hidden>▣ Casas Pago</button><button data-connected-route="visitas" data-access="manager" hidden>▧ Bitácoras del equipo</button><button data-connected-route="mensajes" data-access="manager" hidden>✉ Mensaje urgente</button><button data-connected-route="usuarios" data-access="admin" hidden>👥 Usuarios y fechas de ingreso</button><button data-connected-route="auditoria" data-access="admin" hidden>☷ Historial privado de cambios</button><button data-connected-route="catalogo" data-access="admin" hidden>⌖ Administrar colonias y tiendas</button><button id="connectedBirthdayMenu" data-connected-route="cumpleanos">🎂 Cumpleaños</button><button data-connected-route="sherwin">🎨 Sherwin-Williams</button></aside><div id="connectedWorkspace"><dialog id="connectedLoginDialog"><button id="connectedLoginClose" aria-label="Cerrar acceso">×</button><div id="connectedLoginStatusAnchor"><p id="status" role="status" aria-live="polite"></p></div><section id="login" class="card"><h2>Iniciar sesión</h2><div id="tabs" class="actions" role="tablist" aria-label="Tipo de acceso"><button role="tab" aria-selected="true" data-profile="worker">Trabajador</button><button role="tab" aria-selected="false" data-profile="owner">Propietario</button><button role="tab" aria-selected="false" data-profile="admin">Administrador</button></div><p id="loginHelp">Trabajadores y encargados ingresan aquí.</p><form id="pinLogin"><label>Usuario<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32"></label><label>PIN de cuatro números<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="current-password"></label><button type="submit" class="primary">Entrar</button></form><details id="principal" hidden><summary>Acceso principal de Canuto</summary><p>Usa la cuenta de Authentication que ya tiene acceso al administrador. No uses la contraseña de la base de datos.</p><form id="rootLogin"><label>Correo<input name="email" type="email" autocomplete="username" value="canuto_15@hotmail.com" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">Entrar como administrador principal</button></form></details><p class="muted">Las cuentas nuevas comienzan con el PIN temporal 2123. Esta prueba guarda usuarios en Supabase; no importa los ejemplos de la maqueta.</p></section><section id="setup" class="card" hidden><h2>Completa tu primer acceso</h2><p>Registra tu cumpleaños y crea tu PIN personal para continuar.</p><form id="setupForm"><div class="fields"><label>Nuevo PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label><label>Confirma el nuevo PIN<input name="repeat" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label><label>Día de nacimiento · obligatorio<input name="birth_day" type="number" min="1" max="31" required></label><label>Mes de nacimiento · obligatorio<select name="birth_month" required></select></label><label>Año de nacimiento · opcional<input name="birth_year" type="number" min="1900"></label><label>Ingreso a Lozano Painting · opcional<input name="joined_month" type="month"></label></div><button class="primary" type="submit">Guardar datos y entrar</button><button id="cancelSetup" type="button">Cancelar y salir</button></form></section></dialog><div id="connectedContent" hidden><section id="account" hidden><div class="card connected-session-card"><div class="row"><div><h2 id="welcome"></h2><p id="accessRole"></p></div><button id="logout">Cerrar sesión</button></div><p>Conexión de prueba: <strong>usuarios, permisos y jornadas en Supabase</strong>.</p><p class="muted">Puedes probar jornadas, pagos y fichas por lote aquí. El buscador original y los festejos se conservan hasta integrar la presentación final.</p></div><section id="admin" class="card" hidden><h2>Usuarios del equipo</h2><div class="actions"><button id="refresh">Actualizar lista</button><button id="newUser" class="primary">＋ Crear usuario</button><button id="exportJSON">Exportar respaldo JSON</button><button id="exportCSV">Exportar usuarios CSV</button><button id="showAudit">Historial privado</button></div><p id="count"></p><div id="people"></div><section id="audit" hidden><h3>Historial de cambios</h3><div id="auditRows"></div><button id="olderAudit">Ver anteriores</button></section></section></section><section id="connectedPanel" hidden></section><section id="connectedMessagePanel" hidden></section></div><dialog id="userDialog"><div class="row"><h2 id="userTitle"></h2><button id="closeUser" aria-label="Cerrar">×</button></div><form id="userForm"><div class="fields"><label>Nombre(s)<input name="first_name" required maxlength="100"></label><label>Apellido paterno<input name="last_name" required maxlength="100"></label><label>Nombre de usuario<input name="username" required pattern="[A-Za-z0-9_.-]{3,32}" maxlength="32" autocapitalize="none" spellcheck="false"></label><label>Tipo de acceso<select name="role"><option value="worker">Trabajador</option><option value="lead">Encargado</option><option value="owner">Propietario</option><option value="admin">Administrador</option></select></label><label>Día de nacimiento · opcional<input name="birth_day" type="number" min="1" max="31"></label><label>Mes de nacimiento · opcional<select name="birth_month"></select></label><label>Año de nacimiento · opcional<input name="birth_year" type="number" min="1900"></label><label>Ingreso a Lozano Painting · opcional<input name="joined_month" type="month"></label></div><p class="muted">El usuario completará su cumpleaños obligatoriamente al cambiar el PIN temporal 2123. Los PIN no se muestran en la lista ni en el respaldo.</p><p id="userError" role="alert"></p><button type="submit" class="primary">Guardar usuario</button></form></dialog></div><script>document.getElementById("tablaDatos").insertAdjacentHTML("afterend",'<section id="connectedPending" hidden></section>');</script><script src="equipo-config.js?v=integracion6-reloj1"></script><script src="equipo-api.js?v=integracion6-reloj1"></script><script src="equipo-prueba.js?v=integracion6-reloj1"></script><script src="equipo-jornadas-core.js?v=integracion6-reloj1"></script><script src="equipo-jornadas.js?v=integracion6-reloj1"></script><script src="equipo-nomina.js?v=integracion6-reloj1"></script><script src="equipo-casas-pago.js?v=integracion6-reloj1"></script><script src="equipo-fichas.js?v=integracion6-reloj1"></script><script src="lozano-reloj.js?v=integracion6-reloj1"></script><script src="lozano-sesion.js?v=integracion6-reloj1"></script>
+<div id="connectedBackdrop" hidden></div><aside id="connectedDrawer" aria-label="Menú de Lozano Painting" aria-hidden="true" inert><div class="connected-drawer-head"><strong>LOZANO PAINTING</strong><button id="connectedCloseMenu" aria-label="Cerrar menú">×</button></div><div class="simple-shortcuts" data-access="personal" hidden><strong>Accesos rápidos</strong><button data-connected-route="horas" data-access="express" hidden>⏱ Registrar mis horas</button><button data-connected-route="horas" data-history="true" data-access="express" hidden>📅 Ver mis jornadas</button><button data-connected-route="bitacora" data-access="lead" hidden>📝 Registrar Bitácora</button></div><button data-connected-route="buscar">🔎 Buscar colonia</button><button data-connected-route="panel" data-access="manager" hidden>▦ Panel del propietario</button><button data-connected-route="trabajo" data-access="lead" hidden>🖌 Tipo de trabajo</button><button data-connected-route="consultar" data-access="signed" hidden>⌕ Consulta</button><button data-connected-route="express" data-access="express" hidden>◈ Ingresar colores Express</button><button data-connected-route="pendientes" data-access="signed" hidden>⚠ Pendientes por colonia</button><button data-connected-route="bitacora" data-access="lead" hidden>📝 Bitácora</button><button data-connected-route="horas">⏱ Control de horas y pago</button><button data-connected-route="resumen" data-access="manager" hidden>☀ Resumen del día</button><button data-connected-route="respaldo" data-access="admin" hidden>💾 Respaldo completo</button><button data-connected-route="nomina" data-access="manager" hidden>＄ Nómina</button><button data-connected-route="casas" data-access="manager" hidden>▣ Casas Pago</button><button data-connected-route="visitas" data-access="manager" hidden>▧ Bitácoras del equipo</button><button data-connected-route="mensajes" data-access="manager" hidden>✉ Mensaje urgente</button><button data-connected-route="usuarios" data-access="admin" hidden>👥 Usuarios y fechas de ingreso</button><button data-connected-route="acceso" data-access="admin" hidden>🔐 Acceso a la página</button><button data-connected-route="auditoria" data-access="admin" hidden>☷ Historial privado de cambios</button><button data-connected-route="catalogo" data-access="lead" hidden>📍 Alta de colonias y tiendas</button><button id="connectedBirthdayMenu" data-connected-route="cumpleanos">🎂 Cumpleaños</button><button data-connected-route="sherwin">🎨 Sherwin-Williams</button></aside><div id="connectedWorkspace"><dialog id="connectedLoginDialog"><button id="connectedLoginClose" aria-label="Cerrar acceso">×</button><div id="connectedLoginStatusAnchor"><p id="status" role="status" aria-live="polite"></p></div><section id="login" class="card"><h2>Iniciar sesión</h2><div id="tabs" class="login-profile-selector"><label>Selecciona tu tipo de acceso<select id="loginProfile"><option value="worker" selected>Trabajador</option><option value="owner">Propietario</option><option value="admin">Administrador</option></select></label></div><p id="loginHelp">Trabajadores y encargados ingresan aquí.</p><form id="pinLogin"><label>Usuario<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32"></label><label>PIN de cuatro números<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="current-password"></label><button type="submit" class="primary">Entrar</button></form><details id="principal" hidden><summary>Acceso principal de Canuto</summary><p>Usa la cuenta de Authentication que ya tiene acceso al administrador. No uses la contraseña de la base de datos.</p><form id="rootLogin"><label>Correo<input name="email" type="email" autocomplete="username" value="canuto_15@hotmail.com" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">Entrar como administrador principal</button></form></details><p class="muted">Las cuentas nuevas comienzan con el PIN temporal 2123. Esta prueba guarda usuarios en Supabase; no importa los ejemplos de la maqueta.</p></section><section id="setup" class="card" hidden><h2>Completa tu primer acceso</h2><p>Registra tu cumpleaños y crea tu PIN personal para continuar.</p><form id="setupForm"><div class="fields"><label>Nuevo PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label><label>Confirma el nuevo PIN<input name="repeat" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label><label>Día de nacimiento · obligatorio<input name="birth_day" type="number" min="1" max="31" required></label><label>Mes de nacimiento · obligatorio<select name="birth_month" required></select></label><label>Año de nacimiento · opcional<input name="birth_year" type="number" min="1900"></label><label>Ingreso a Lozano Painting · opcional<input name="joined_month" type="month"></label></div><button class="primary" type="submit">Guardar datos y entrar</button><button id="cancelSetup" type="button">Cancelar y salir</button></form></section></dialog><div id="connectedContent" hidden><section id="account" hidden><div class="card connected-session-card"><div class="row"><div><h2 id="welcome"></h2><p id="accessRole"></p></div><button id="logout">Cerrar sesión</button></div><p>Conexión de prueba: <strong>usuarios, permisos y jornadas en Supabase</strong>.</p><p class="muted">Puedes probar jornadas, pagos y fichas por lote aquí. El buscador original y los festejos se conservan hasta integrar la presentación final.</p></div><section id="admin" class="card" hidden><h2>Usuarios del equipo</h2><div class="actions"><button id="refresh">Actualizar lista</button><button id="newUser" class="primary">＋ Crear usuario</button><button id="exportJSON">Exportar respaldo JSON</button><button id="exportCSV">Exportar usuarios CSV</button><button id="showAudit">Historial privado</button></div><p id="count"></p><div id="people"></div><section id="audit" hidden><h3>Historial de cambios</h3><div id="auditRows"></div><button id="olderAudit">Ver anteriores</button></section></section></section><section id="connectedPanel" hidden></section><section id="connectedMessagePanel" hidden></section></div><dialog id="userDialog"><div class="row"><h2 id="userTitle"></h2><button id="closeUser" aria-label="Cerrar">×</button></div><form id="userForm"><div class="fields"><label>Nombre(s)<input name="first_name" required maxlength="100"></label><label>Apellido paterno<input name="last_name" required maxlength="100"></label><label>Nombre de usuario<input name="username" required pattern="[A-Za-z0-9_.-]{3,32}" maxlength="32" autocapitalize="none" spellcheck="false"></label><label>Tipo de acceso<select name="role"><option value="worker">Trabajador</option><option value="lead">Encargado</option><option value="owner">Propietario</option><option value="admin">Administrador</option></select></label><label>Día de nacimiento · opcional<input name="birth_day" type="number" min="1" max="31"></label><label>Mes de nacimiento · opcional<select name="birth_month"></select></label><label>Año de nacimiento · opcional<input name="birth_year" type="number" min="1900"></label><label>Ingreso a Lozano Painting · opcional<input name="joined_month" type="month"></label><label class="work-check"><input name="birthday_public" type="checkbox" checked> Mostrar públicamente su felicitación de cumpleaños</label><small>Si la desmarcas, solo esa persona verá su nombre al entrar a su cuenta. Las animaciones generales seguirán visibles.</small></div><p class="muted">El usuario completará su cumpleaños obligatoriamente al cambiar el PIN temporal 2123. Los PIN no se muestran en la lista ni en el respaldo.</p><p id="userError" role="alert"></p><button type="submit" class="primary">Guardar usuario</button></form></dialog></div><script>document.getElementById("tablaDatos").insertAdjacentHTML("afterend",'<section id="connectedPending" hidden></section>');</script><script src="equipo-config.js?v=integracion6-reloj1"></script><script src="equipo-api.js?v=sesion-recarga1"></script><script src="lozano-mejoras.js?v=mejoras1"></script><script src="equipo-prueba.js?v=acceso1"></script><script src="equipo-jornadas-core.js?v=consumo1"></script><script src="equipo-jornadas.js?v=mejoras1"></script><script src="equipo-nomina.js?v=consumo1"></script><script src="equipo-casas-pago.js?v=consumo1"></script><script src="equipo-fichas.js?v=mejoras1"></script><script src="lozano-reloj.js?v=integracion6-reloj1"></script><script src="equipo-catalogo.js?v=catalogo-nomina1"></script><script src="lozano-celebraciones.js?v=consulta-fiestas2"></script><script src="lozano-resumen.js?v=mejoras1"></script><script src="lozano-acceso.js?v=acceso1"></script><script src="lozano-sesion.js?v=acceso1"></script>

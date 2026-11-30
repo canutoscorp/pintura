@@ -1,0 +1,8 @@
+
+/* La portada permanece cerrada hasta conocer el estado del servidor. El acceso siempre queda disponible. */
+body.lp-access-gated .main-wrapper > :not(#connectedTop):not(header):not(#connectedAccessGate):not(#connectedWorkspace):not(script):not(style){display:none!important}
+body.lp-access-gated > :not(.main-wrapper):not(#connectedWorkspace):not(#splash):not(script):not(style):not(link){display:none!important}
+body.lp-access-gated #connectedWorkspace > :not(#connectedLoginDialog){display:none!important}
+body.lp-access-gated #connectedContent,body.lp-access-gated #connectedMenuButton,body.lp-access-gated #connectedLogoutButton{display:none!important}
+body.lp-access-gated #connectedLoginButton{display:inline-block!important}
+#connectedAccessGate{max-width:560px;margin:28px auto;padding:26px;border:1px solid #7194a5;border-radius:20px;background:#172f3f;color:#eaf5ff;text-align:center}#connectedAccessGate[hidden]{display:none}#connectedAccessGate .actions{justify-content:center}#connectedAccessGate button{min-height:48px}.access-switch{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid #7194a5;border-radius:16px;background:#203f50;cursor:pointer}.access-switch input{appearance:auto!important;width:28px!important;height:28px;accent-color:#52cfa6;flex:0 0 auto}.access-switch small{display:block;font-weight:400;margin-top:8px;line-height:1.5}.access-settings{max-width:850px}
