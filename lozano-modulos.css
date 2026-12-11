@@ -7,3 +7,21 @@
 
 /* Revisión local, listas táctiles y avisos de catálogo. */
 #workDraftFields{min-width:0;border:0;padding:0;margin:0}#workDraftFields[disabled]{opacity:.75}.draft-lot,.draft-guest-editor{padding:15px;border:1px solid #63899b;border-radius:14px;margin:12px 0;background:#193445}.draft-lot p{margin:8px 0}.draft-new-tag,.catalog-pending-badge{display:inline-block;background:#6a4e1b;color:#ffe5a6;border:1px solid #bb9450;border-radius:12px;padding:4px 8px;font-size:.8rem;margin:6px}.catalog-pending-notice{border:1px solid #cba258;background:#42341c;color:#ffe3a1;padding:14px;border-radius:14px;margin:14px 0}#workFinalReview{max-height:90dvh;overflow:auto}#workFinalReview .draft-lot{margin:10px 0}.lozano-combo{display:block;position:relative;width:100%;min-width:0}.lozano-combo-list{position:absolute;top:100%;left:0;right:0;z-index:6000;display:block;max-height:min(280px,40vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid #8edbe8;border-radius:12px;background:#142c3d;box-shadow:0 8px 22px #0008;text-align:left}.lozano-combo-list[hidden]{display:none!important}#connectedWorkspace .lozano-combo-list button{display:block;width:100%;border:0;border-bottom:1px solid #3c5b6d;border-radius:0;padding:14px;text-align:left;background:#142c3d;color:#f1f8ff;min-height:48px;white-space:normal}#connectedWorkspace .lozano-combo-list button:hover,#connectedWorkspace .lozano-combo-list button[aria-selected=true]{background:#24546b;color:#fff}.lozano-combo-empty{display:block;padding:14px;color:#c6dbe7;font-size:.9rem}
+
+/* Revisión de equipo: fichas táctiles y sin sondeo de red. */
+.approval-worker{border:1px solid #79b9ca;border-radius:16px;margin:12px 0;background:#132b39;overflow:hidden}
+.approval-worker>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:16px;cursor:pointer;align-items:center;list-style:none}
+.approval-worker>summary::-webkit-details-marker{display:none}
+.approval-worker>summary>strong{overflow-wrap:anywhere}.approval-worker>summary>span:last-child{justify-self:end}
+.approval-body{padding:0 16px 16px}.approval-badge{font-size:.85rem;border-radius:8px;padding:5px 9px;justify-self:start}
+.approval-badge.pending{color:#ffe190;background:#553f13}.approval-badge.approved,.approval-ok{color:#a9f1c4}.approval-badge.approved{background:#164b3d}.approval-badge.waiting{background:#304555;color:#dce7ee}
+button.approval-yes{background:#17613f;border-color:#75c99a;color:#fff}.approval-history{margin-top:14px}.approval-history article{border-top:1px solid #466776;padding:8px 0}
+#approvalDialog{width:min(95vw,760px);max-height:90dvh;overflow:auto}#approvalDialog .row{gap:12px}#approvalQuery{max-width:450px}#approvalStatus{min-height:1.5em}
+@media(min-width:700px){.approval-worker>summary{grid-template-columns:minmax(0,1fr) auto minmax(160px,1fr) auto}.approval-badge{justify-self:end}}
+
+#connectedWorkspace #approvalMount .approval-worker>summary{padding:16px;display:grid;gap:10px;list-style:none;color:#eaf7ff}
+#connectedWorkspace #approvalMount .approval-yes,#connectedWorkspace #approvalDialog .approval-yes{background:#17613f;border-color:#75c99a;color:#fff}
+#connectedWorkspace #approvalMount .approval-body .actions{display:flex;flex-wrap:wrap;gap:10px}
+#connectedWorkspace #approvalMount .approval-body .actions button{flex:1 1 140px;margin:0}
+#connectedWorkspace #approvalMount .work-day-fields{font-size:1rem}
+#connectedWorkspace #payCards small.approval-ok{display:block;margin-top:5px}

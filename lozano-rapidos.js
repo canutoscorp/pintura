@@ -4,7 +4,7 @@
  const roles=(...r)=>()=>r.includes(profile?.role),signed=()=>!!profile;
  const items=[
  ['horas','⏱ Registrar mis horas','horas',roles('worker','lead','admin')],['jornadas','📅 Ver mis jornadas','horas',roles('worker','lead','admin'),true],
- ['bitacora','📝 Bitácora','bitacora',roles('lead','admin')],['trabajo','🖌 Tipo de trabajo','trabajo',roles('lead','admin')],
+ ['aprobaciones','✓ Revisar horas del equipo','aprobaciones',signed],['bitacora','📝 Bitácora','bitacora',roles('lead','admin')],['trabajo','🖌 Tipo de trabajo','trabajo',roles('lead','admin')],
  ['consultar','⌕ Consulta','consultar',signed],['buscar','🔎 Buscar colonia','buscar',signed],['express','🎨 Colores Express','express',roles('worker','lead','admin')],
  ['pendientes','⚠ Pendientes','pendientes',signed],['sherwin','🎨 Tiendas','sherwin',signed],
  ['panel','▦ Menú Principal','panel',roles('owner','admin')],['nomina','＄ Nómina','nomina',roles('owner','admin')],['casas','▣ Casas Pago','casas',roles('owner','admin')],
