@@ -25,3 +25,7 @@ button.approval-yes{background:#17613f;border-color:#75c99a;color:#fff}.approval
 #connectedWorkspace #approvalMount .approval-body .actions button{flex:1 1 140px;margin:0}
 #connectedWorkspace #approvalMount .work-day-fields{font-size:1rem}
 #connectedWorkspace #payCards small.approval-ok{display:block;margin-top:5px}
+
+#connectedWorkspace .pending-complete-button,#connectedPending .pending-complete-button{min-height:44px;padding:10px 14px;background:#17613f;border:1px solid #75c99a;border-radius:10px;color:#f0fff5;font-weight:600;cursor:pointer;margin-top:10px}
+#pendingCompleteDialog{width:min(95vw,650px);max-height:90dvh;overflow:auto}#pendingCompleteDialog [hidden]{display:none!important}#pendingCompleteDialog .row{gap:12px}#pendingCompleteDialog .house-notes{white-space:pre-wrap;overflow-wrap:anywhere}
+.connected-pending-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #456879;padding:8px 0}.connected-pending-item .connected-pending-chip{flex:1 1 220px}

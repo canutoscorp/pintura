@@ -1,0 +1,21 @@
+/* Cierre explícito de pendientes. No crea horas, visitas ni consultas de fondo. */
+(()=>{
+ const repo=window.TeamRepository,C=window.LozanoWorkCore,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let profile=null,version=0,busy=false;const dialog=document.createElement('dialog');dialog.id='pendingCompleteDialog';(document.getElementById('connectedWorkspace')||document.body).appendChild(dialog);
+ const allowed=()=>['worker','lead','admin'].includes(profile?.role);
+ const stamp=value=>new Date(value).toLocaleString('es-MX',{weekday:'long',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'America/Chicago'})+' · hora de Alabama';
+ function reset(){version++;profile=null;busy=false;dialog.close();dialog.replaceChildren();}
+ function button(p){return allowed()&&!p.resolved_at?'<button type="button" class="pending-complete-button" data-complete-pending="'+esc(p.id)+'">✓ Marcar como realizado</button>':'';}
+ function completed(p){return '<article class="work-resolved-card"><strong>✓ '+esc(p.text)+'</strong><p>'+esc(p.phase)+' · Realizado por '+esc(p.resolved_name||'Sin nombre registrado')+'</p><small>'+esc(stamp(p.resolved_at))+'</small>'+(p.resolution_note?'<p>'+esc(p.resolution_note)+'</p>':'')+'<p class="muted">Cierre registrado en el historial del lote; no agrega horas ni modifica una visita anterior.</p></article>';}
+ function open(p,onSaved){if(!allowed()||busy)return;const current=++version;let completed=false;dialog.innerHTML='<div class="row"><h2>Marcar pendiente como realizado</h2><button type="button" id="pendingCompleteClose" aria-label="Cerrar">×</button></div><p><strong>Lote '+esc(p.lot)+' · '+esc(p.phase)+'</strong></p><p class="house-notes">'+esc(p.text)+'</p><p>Confirma solo si este trabajo ya se hizo. Se registrará tu nombre, el día y la hora en el historial de este lote.</p><form id="pendingCompleteForm"><label>Comentario · opcional<textarea name="note" rows="2" maxlength="1000"></textarea></label><p id="pendingCompleteError" class="error" role="alert"></p><p id="pendingCompleteResult" role="status"></p><div class="actions"><button type="button" id="pendingCompleteCancel">Cancelar</button><button type="submit" id="pendingCompleteConfirm" class="pending-complete-button">Confirmar realizado</button></div></form>';
+  const $=id=>document.getElementById(id);$('pendingCompleteClose').onclick=$('pendingCompleteCancel').onclick=()=>{if(!busy)dialog.close();};dialog.oncancel=e=>{if(busy)e.preventDefault();};dialog.showModal();
+  $('pendingCompleteForm').onsubmit=async e=>{e.preventDefault();if(busy||completed||current!==version||!allowed())return;const note=e.currentTarget.elements.namedItem('note').value.trim();busy=true;dialog.querySelectorAll('button,textarea').forEach(n=>n.disabled=true);$('pendingCompleteError').textContent='';let saved=false;
+   try{const result=await repo.work('work_complete_pending',{id:p.id,expected_text:p.text,note});if(current!==version)return;saved=true;completed=true;$('pendingCompleteResult').textContent=result.already_completed?'Este pendiente ya estaba realizado. Se conservó quién lo terminó originalmente.':'Pendiente marcado como realizado.';$('pendingCompleteConfirm').hidden=true;try{await onSaved?.(result.pending);}catch{if(current===version)$('pendingCompleteResult').textContent+=' Actualiza la consulta para ver el cambio.';}if(current!==version)return;$('pendingCompleteCancel').textContent='Cerrar';}
+   catch(error){if(current!==version)return;$('pendingCompleteError').textContent=error.message;if(error.expired)window.dispatchEvent(new CustomEvent('lozano-session-expired',{detail:error.message}));}
+   finally{if(current===version){busy=false;dialog.querySelectorAll('button,textarea').forEach(n=>n.disabled=false);if(saved){$('pendingCompleteConfirm').hidden=true;dialog.querySelector('textarea').readOnly=true;}}}
+  };
+ }
+ function wire(container,rows,onSaved){if(!container)return;container.querySelectorAll('[data-complete-pending]').forEach(b=>b.onclick=()=>{const row=rows.find(p=>p.id===b.dataset.completePending);if(row)open(row,onSaved);});}
+ window.addEventListener('lozano-auth-ready',e=>{reset();profile=e.detail;});window.addEventListener('lozano-auth-closed',reset);
+ window.LozanoPending={button,wire,completed,stamp};
+})();
