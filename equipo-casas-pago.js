@@ -1,7 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id),repo=window.TeamRepository,C=window.LozanoWorkCore;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=v=>Number(v).toLocaleString('en-US',{style:'currency',currency:'USD'}),date=v=>C.dayDate(v);
- const lotKey=v=>String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
+ const lotKey=v=>C.lot(v);
  const mount=document.createElement('section');mount.id='billMount';$('payMount').before(mount);
  const dialog=document.createElement('dialog');dialog.id='billDialog';(document.getElementById('connectedWorkspace')||document.body).appendChild(dialog);const filter=document.createElement('dialog');filter.id='billFilterDialog';(document.getElementById('connectedWorkspace')||document.body).appendChild(filter);
  let profile=null,boot=null,snapshot=null,epoch=0,timer=null,autoBusy=false,selectedColony='',selectedPhase='';const initial=C.period(C.iso(new Date()),3);let startDate=initial.start,endDate=initial.end;

@@ -1,6 +1,6 @@
 (()=>{
  const $=id=>document.getElementById(id),repo=window.TeamRepository,C=window.LozanoWorkCore;
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),lotKey=v=>String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),lotKey=v=>C.lot(v);
  const surfaces={paredes:'Paredes',techo:'Techo',trim:'Trim / molduras',puerta:'Puerta',shutters:'Shutters',columnas:'Columnas',stain:'Stain',exterior:'Paredes exteriores',recorte:'Recorte exterior'},groups={Interior:['paredes','techo','trim','puerta','shutters','columnas','stain'],Exterior:['exterior','recorte']};
  const mount=document.createElement('section');mount.id='houseMount';$('billMount').before(mount);
  const cardDialog=document.createElement('dialog');cardDialog.id='houseCardDialog';(document.getElementById('connectedWorkspace')||document.body).appendChild(cardDialog);const editDialog=document.createElement('dialog');editDialog.id='houseEditDialog';(document.getElementById('connectedWorkspace')||document.body).appendChild(editDialog);

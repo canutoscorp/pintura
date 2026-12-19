@@ -1,6 +1,8 @@
 (()=>{
  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const period=(value,start=3)=>{const d=new Date(value+'T12:00:00');if(Number.isNaN(+d)||!Number.isInteger(+start)||+start<0||+start>6)throw Error('Revisa el periodo.');d.setDate(d.getDate()-((d.getDay()-Number(start)+7)%7));const days=Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(x.getDate()+i);return iso(x);});return{start:days[0],end:days[6],days};};
+ const lot=value=>{const text=String(value??'').trim().replace(/\s+/g,' ');return /^[0-9A-Za-z -]+$/.test(text)?(text.toLowerCase().match(/[0-9]+|[a-z]+/g)||[]).join('-'):text.toUpperCase();};
+ const reviewLabel=r=>!r||r.state!=='approved'?'Pendiente de aprobación':r.basis==='no_supervisor'?'Sin encargado asignado · no requiere aprobación':r.basis==='timeout_12h'?'Conforme por plazo cumplido (12 horas)':(r.approved_by||[]).length?'Aprobado por '+r.approved_by.map(p=>p.name).join(', '):'Aprobado';
  const clock24=(hour,minute,period)=>{if(!Number.isInteger(+hour)||+hour<1||+hour>12||!/^\d{2}$/.test(String(minute))||+minute>59||!['AM','PM'].includes(period))throw Error('Revisa el horario.');return String(+hour%12+(period==='PM'?12:0)).padStart(2,'0')+':'+minute;};
  const clock12=value=>{if(!value)return 'Sin detalle';const [h,m]=String(value).split(':');return (+h%12||12)+':'+m+' '+(+h<12?'a. m.':'p. m.');};
  const duration=n=>Math.floor(n/60)+' h '+n%60+' min';
@@ -8,10 +10,11 @@
  const dayDate=value=>{if(!value)return 'Sin fecha';const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value).slice(0,10));if(!m)return 'Sin fecha';const dt=new Date(0);dt.setHours(12,0,0,0);dt.setFullYear(+m[1],+m[2]-1,+m[3]);if(dt.getFullYear()!==+m[1]||dt.getMonth()!==+m[2]-1||dt.getDate()!==+m[3])return 'Sin fecha';return ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][dt.getDay()]+' '+m[3]+'/'+m[2]+'/'+m[1];};
  function datePickerDays(){if(typeof document==='undefined'||typeof MutationObserver==='undefined'||!document.body)return;const hints=new Map();function refresh(){document.querySelectorAll('input[type="date"]').forEach(input=>{if(hints.has(input))return;const hint=document.createElement('small');hint.className='lozano-date-weekday';hint.id='lozano-date-day-'+(datePickerDays.next=(datePickerDays.next||0)+1);hint.setAttribute('aria-live','polite');input.after(hint);const prior=input.getAttribute('aria-describedby');input.setAttribute('aria-describedby',(prior?prior+' ':'')+hint.id);hints.set(input,hint);});hints.forEach((hint,input)=>{if(!input.isConnected){hint.remove();hints.delete(input);return;}const full=dayDate(input.value),text=input.value&&full!=='Sin fecha'?full.split(' ')[0]:'';if(hint.textContent!==text)hint.textContent=text;hint.hidden=!text;});}refresh();document.addEventListener('input',refresh);document.addEventListener('change',refresh);new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});setInterval(refresh,500);}
  datePickerDays();
+ if(typeof document!=='undefined')document.addEventListener?.('focusout',e=>{const input=e.target;if(input?.tagName==='INPUT'&&(input.name==='lot'||input.id==='lote'))input.value=lot(input.value);});
 
  // Las consultas de fondo solo se permiten en la vista visible y mientras se usa la página.
  let lastInteraction=Date.now();
  if(typeof document!=='undefined'&&document.addEventListener){for(const name of ['pointerdown','keydown','scroll'])document.addEventListener(name,()=>{lastInteraction=Date.now();},{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastInteraction=Date.now();});}
  function autoRefreshAllowed(node){return typeof document!=='undefined'&&!document.hidden&&!!node&&node.isConnected!==false&&!node.hidden&&!node.closest?.('[hidden]')&&Date.now()-lastInteraction<5*60*1000;}
- window.LozanoWorkCore={iso,period,clock24,clock12,duration,minutes,dayDate,autoRefreshAllowed};
+ window.LozanoWorkCore={lot,reviewLabel,iso,period,clock24,clock12,duration,minutes,dayDate,autoRefreshAllowed};
 })();
