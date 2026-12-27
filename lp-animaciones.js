@@ -44,7 +44,10 @@ function init(){
  if(!effectsOn()||locked||current!=='material')return;
  for(const m of changes){
  const target=m.target.nodeType===1?m.target:m.target.parentElement;
- if(target?.id==='workStatus'&&!target.classList.contains('error')&&target.textContent.trim()==='Jornada guardada en Supabase.'&&target.getClientRects().length)show(8);
+ if(target?.id==='workStatus'){
+  if(!target.classList.contains('error')&&target.textContent.trim()==='Jornada guardada en Supabase.'&&target.getClientRects().length)show(8);
+  else if(last===8)show(6);
+ }
  for(const el of m.addedNodes){
  if(el.nodeType!==1)continue;
  const total=el.matches('.work-pay-approx')?el:el.querySelector('.work-pay-approx');
